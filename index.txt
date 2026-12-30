@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SHIKMASTER" />
+  <title>SHIKMASTER — אפליקציית לקוחות</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream-50: #FDFBF7;
+      --cream: #FAF6F0;
+      --cream-200: #F2EAE0;
+      --cream-300: #E6DACB;
+      --border-soft: #ECE2D5;
+
+      --burgundy-50: #FBF0F3;
+      --burgundy-100: #F5D9E1;
+      --burgundy-600: #8A113B;
+      --burgundy: #720A2E;
+      --burgundy-dark: #560722;
+      --burgundy-900: #420519;
+
+      --ocean-50: #EAF8F8;
+      --ocean-100: #CBEFEF;
+      --ocean-500: #35B8B8;
+      --ocean: #2AA8A8;
+      --ocean-700: #1E8585;
+
+      --coral-200: #FAD4C0;
+      --coral-400: #F49D74;
+      --coral: #F08A5D;
+      --coral-600: #DF7242;
+
+      --ink: #1E232A;
+      --ink-muted: #5C5550;
+      --white: #FFFFFF;
+
+      --bottom-bar-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--cream-200);
+      color: var(--ink);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Amatic SC', 'Heebo', cursive;
+      letter-spacing: 0.02em;
+    }
+
+    /* Mobile App Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--cream-300);
+      border-right: 1px solid var(--cream-300);
+    }
+
+    @media (max-width: 480px) {
+      html, body {
+        background-color: var(--white);
+      }
+      .app-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    /* Top Header — matches SHIKMASTER sticky translucent cream header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 246, 240, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(230, 218, 203, 0.8);
+      padding: max(14px, env(safe-area-inset-top)) 16px 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* SHIKMASTER Official Watercolor Logo positioned on the right (RTL start) */
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Amatic SC', 'Heebo', cursive;
+      font-size: 31px;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+    }
+
+    .client-meta {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      line-height: 1.25;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .client-fullname {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .client-meta-dot {
+      color: var(--coral);
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .client-track-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ocean-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .track-dot {
+      color: var(--coral);
+      font-weight: 800;
+      margin: 0 4px;
+    }
+
+    /* Circular Client Profile Avatar */
+    .profile-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .profile-trigger {
+      position: relative;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--coral);
+      background-color: var(--burgundy);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .profile-trigger:hover {
+      background-color: var(--burgundy-dark);
+      transform: scale(1.04);
+    }
+
+    .profile-trigger:focus-visible {
+      outline: 2px solid var(--ocean);
+      outline-offset: 2px;
+    }
+
+    .profile-initial {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    /* Compact Profile Preview Popover (for testing tracks & name) */
+    .profile-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 264px;
+      background-color: var(--white);
+      border: 1.5px solid var(--burgundy);
+      box-shadow: -5px 5px 0px var(--coral);
+      padding: 14px;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-popover.is-open {
+      display: flex;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 8px;
+    }
+
+    .popover-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .popover-close {
+      appearance: none;
+      background: none;
+      border: 1px solid var(--cream-300);
+      color: var(--burgundy);
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .popover-close:hover {
+      background-color: var(--cream);
+    }
+
+    .popover-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .popover-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--cream-300);
+      background-color: var(--cream-50);
+      color: var(--ink);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0px;
+    }
+
+    .popover-input:focus {
+      outline: 2px solid var(--ocean);
+      border-color: var(--ocean);
+    }
+
+    .track-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .track-option-btn {
+      appearance: none;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--cream-300);
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-radius: 0px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .track-option-btn:hover {
+      background-color: var(--cream);
+      border-color: var(--burgundy);
+    }
+
+    .track-option-btn.is-selected {
+      background-color: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+      box-shadow: -3px 3px 0px var(--coral);
+    }
+
+    .track-option-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .track-option-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      background-color: var(--cream);
+      color: var(--burgundy);
+    }
+
+    .track-option-btn.is-selected .track-option-tag {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+    }
+
+    /* Main Tab Content Area */
+    .app-main {
+      flex: 1;
+      padding: 24px 20px calc(var(--bottom-bar-height) + env(safe-area-inset-bottom) + 28px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .tab-panel.is-active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* SHIKMASTER Sharp Editorial Cards */
+    .shik-card {
+      background-color: var(--cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 0px;
+      padding: 24px 20px;
+    }
+
+    .shik-card-white {
+      background-color: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: 0px;
+      padding: 20px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ocean-700);
+      background-color: var(--ocean-50);
+      border: 1px solid var(--ocean-100);
+      padding: 4px 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-family: 'Amatic SC', 'Heebo', cursive;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .accent-divider {
+      width: 48px;
+      height: 3px;
+      background-color: var(--coral);
+      margin: 16px 0;
+    }
+
+    .stage-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stage-icon-box {
+      width: 48px;
+      height: 48px;
+      background-color: var(--burgundy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: -4px 4px 0px var(--coral);
+      flex-shrink: 0;
+    }
+
+    .stage-icon-box.ocean {
+      background-color: var(--ocean);
+      color: var(--white);
+    }
+
+    .stage-meta-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 2px;
+    }
+
+    .stage-meta-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Bottom Navigation Bar — Mobile First, SHIKMASTER Palette */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 50;
+      background-color: rgba(250, 246, 240, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--cream-300);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background-color: var(--white);
+      border-color: var(--cream-300);
+      border-radius: 0px;
+      color: var(--burgundy);
+      padding: 9px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: var(--cream-50);
+      border-color: var(--burgundy);
+    }
+
+    .nav-tab:active {
+      transform: translate(-1px, 1px);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--ocean);
+      outline-offset: 2px;
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+      box-shadow: -3px 3px 0px var(--coral);
+      transform: translate(1px, -1px);
+    }
+
+    .nav-tab-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-tab-label {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="app-header">
+      <!-- Right side (RTL start): SHIKMASTER Logo + Brand Name + Client Full Name & Track -->
+      <div class="brand-group">
+        <div class="brand-logo">
+          <img src="logo.png" alt="לוגו SHIKMASTER" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SHIKMASTER</span>
+          <div class="client-meta">
+            <span id="headerClientName" class="client-fullname">נועה לוי</span>
+            <span class="client-meta-dot" aria-hidden="true">•</span>
+            <span id="headerClientTrack" class="client-track-text">מסלול גלישה</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left side (RTL end): Circular Client Profile Avatar with First + Last Name Initials -->
+      <div class="profile-wrap">
+        <button
+          id="profileTriggerBtn"
+          type="button"
+          class="profile-trigger"
+          aria-expanded="false"
+          aria-controls="profilePopover"
+          aria-label="פרופיל לקוח והחלפת מסלול לתצוגה"
+        >
+          <span id="profileInitial" class="profile-initial">נל</span>
+        </button>
+
+        <!-- Popover to preview client name & tracks -->
+        <div id="profilePopover" class="profile-popover" role="dialog" aria-label="תצוגת פרופיל לקוח">
+          <div class="popover-header">
+            <span class="popover-title">פרופיל לקוח (תצוגה מקדימה)</span>
+            <button id="popoverCloseBtn" type="button" class="popover-close" aria-label="סגירה">×</button>
+          </div>
+          <div>
+            <label for="clientNameInput" class="popover-label">שם מלא (פרטי + משפחה)</label>
+            <input id="clientNameInput" type="text" class="popover-input" value="נועה לוי" placeholder="למשל: נועה לוי" />
+          </div>
+          <div>
+            <span class="popover-label">מסלולים רשומים (ניתן לבחור כמה יחד)</span>
+            <div class="track-options">
+              <button type="button" class="track-option-btn is-selected" data-track-option="surf">
+                <span class="track-option-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2c3.2 4 4.2 9.5 3.2 16.5L12 22l-3.2-3.5C7.8 11.5 8.8 6 12 2Z" />
+                    <path d="M12 3v18" />
+                  </svg>
+                  <span>מסלול גלישה</span>
+                </span>
+                <span class="track-option-tag">גלשן</span>
+              </button>
+
+              <button type="button" class="track-option-btn" data-track-option="studio-pro">
+                <span class="track-option-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="18.5" r="2" />
+                    <path d="M12 16V10" />
+                    <path d="M9.5 22 12 15l2.5 7" />
+                    <path d="M12 10 9.5 3" />
+                    <path d="M12 10 14.5 3" />
+                  </svg>
+                  <span>אימוני סטודיו (פרו)</span>
+                </span>
+                <span class="track-option-tag">פרו</span>
+              </button>
+
+              <button type="button" class="track-option-btn" data-track-option="studio-basics">
+                <span class="track-option-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="18.5" r="2" />
+                    <path d="M12 16V10" />
+                    <path d="M9.5 22 12 15l2.5 7" />
+                    <path d="M12 10 9.5 3" />
+                    <path d="M12 10 14.5 3" />
+                  </svg>
+                  <span>אימוני סטודיו (יסודות)</span>
+                </span>
+                <span class="track-option-tag">יסודות</span>
+              </button>
+
+              <button type="button" class="track-option-btn" data-track-option="pool">
+                <span class="track-option-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+                    <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+                    <circle cx="9" cy="6" r="2" />
+                  </svg>
+                  <span>אימוני בריכה</span>
+                </span>
+                <span class="track-option-tag">בריכה</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Tab Views -->
+    <main class="app-main">
+      <!-- Tab 1: האימונים שלי -->
+      <section
+        id="panel-training"
+        class="tab-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-training"
+      >
+        <div class="shik-card">
+          <span class="section-kicker">SHIKMASTER • אימונים</span>
+          <h1 class="section-heading">האימונים שלי</h1>
+          <div class="accent-divider"></div>
+          <p class="section-lead">
+            כאן יופיעו מערכת האימונים, בחירת הקבוצות והרשמה מהירה לאימוני הסטודיו, הים והבריכה.
+          </p>
+        </div>
+
+        <div class="shik-card-white">
+          <div class="stage-badge-row">
+            <div class="stage-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="1" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <path d="m9 16 2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <div class="stage-meta-title">המסך מוכן לבניית התוכן</div>
+              <div class="stage-meta-desc">אפשר להעביר לכאן את מערכת השעות והקבוצות מהאפליקציה הקודמת או לבנות תצוגה חדשה.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: מנויים ומוצרים -->
+      <section
+        id="panel-shop"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-shop"
+        hidden
+      >
+        <div class="shik-card">
+          <span class="section-kicker">SHIKMASTER • חנות ומנויים</span>
+          <h1 class="section-heading">מנויים ומוצרים</h1>
+          <div class="accent-divider"></div>
+          <p class="section-lead">
+            כאן ירוכזו מסלולי המנויים, הכרטיסיות ומוצרי המועדון של SHIKMASTER.
+          </p>
+        </div>
+
+        <div class="shik-card-white">
+          <div class="stage-badge-row">
+            <div class="stage-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V6l-3-4Z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <div>
+              <div class="stage-meta-title">המסך מוכן לבניית התוכן</div>
+              <div class="stage-meta-desc">אפשר להעביר לכאן את מסלולי המנויים ומוצרי החנות הקיימים מהאפליקציה הקודמת או לעצב מחדש.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: תחזית גלים -->
+      <section
+        id="panel-waves"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-waves"
+        hidden
+      >
+        <div class="shik-card">
+          <span class="section-kicker">SHIKMASTER • ים ותנאים</span>
+          <h1 class="section-heading">תחזית גלים</h1>
+          <div class="accent-divider"></div>
+          <p class="section-lead">
+            כאן תופיע תחזית הגלים, כיווני הרוח ותנאי הים העדכניים לחופי האימון שלנו.
+          </p>
+        </div>
+
+        <div class="shik-card-white">
+          <div class="stage-badge-row">
+            <div class="stage-icon-box ocean" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+              </svg>
+            </div>
+            <div>
+              <div class="stage-meta-title">פיצ׳ר חדש לאפליקציית הלקוחות</div>
+              <div class="stage-meta-desc">אזור זה אינו קיים באפליקציה הישנה ונבנה אותו מאפס לפי החופים והנתונים שתבחרי.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" role="tablist" aria-label="ניווט ראשי">
+      <button
+        id="tab-training"
+        type="button"
+        class="nav-tab is-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-training"
+        data-tab="training"
+        data-label="האימונים שלי"
+      >
+        <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="1" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <path d="m9 16 2 2 4-4" />
+        </svg>
+        <span class="nav-tab-label">האימונים שלי</span>
+      </button>
+
+      <button
+        id="tab-shop"
+        type="button"
+        class="nav-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-shop"
+        data-tab="shop"
+        data-label="מנויים ומוצרים"
+      >
+        <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V6l-3-4Z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="nav-tab-label">מנויים ומוצרים</span>
+      </button>
+
+      <button
+        id="tab-waves"
+        type="button"
+        class="nav-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-waves"
+        data-tab="waves"
+        data-label="תחזית גלים"
+      >
+        <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        </svg>
+        <span class="nav-tab-label">תחזית גלים</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'shikmaster_clients_active_tab';
+      const CLIENT_STORAGE_KEY = 'shikmaster_clients_profile_preview';
+
+      const TRACK_CONFIG = {
+        surf: {
+          headerLabel: 'מסלול גלישה',
+          badgeLabel: 'גלישה',
+          badgeClass: '',
+          iconSvg:
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<path d="M12 2c3.2 4 4.2 9.5 3.2 16.5L12 22l-3.2-3.5C7.8 11.5 8.8 6 12 2Z" fill="#2AA8A8" stroke="#720A2E" stroke-width="1.8" stroke-linejoin="round"/>' +
+            '<path d="M12 3.5V20.5" stroke="#FAF6F0" stroke-width="1.4" stroke-linecap="round"/>' +
+            '</svg>'
+        },
+        'studio-pro': {
+          headerLabel: 'אימוני סטודיו פרו',
+          badgeLabel: 'פרו',
+          badgeClass: 'is-pro',
+          iconSvg:
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#720A2E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="12" cy="18.5" r="2" fill="#F08A5D" stroke="#720A2E" stroke-width="1.6"/>' +
+            '<path d="M12 16V9.5"/>' +
+            '<path d="M9 22 12 15l3 7"/>' +
+            '<path d="M12 9.5 9.2 2.8"/>' +
+            '<path d="M12 9.5 14.8 2.8"/>' +
+            '</svg>'
+        },
+        'studio-basics': {
+          headerLabel: 'אימוני סטודיו יסודות',
+          badgeLabel: 'יסודות',
+          badgeClass: 'is-basics',
+          iconSvg:
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#720A2E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="12" cy="18.5" r="2" fill="#2AA8A8" stroke="#720A2E" stroke-width="1.6"/>' +
+            '<path d="M12 16V9.5"/>' +
+            '<path d="M9 22 12 15l3 7"/>' +
+            '<path d="M12 9.5 9.2 2.8"/>' +
+            '<path d="M12 9.5 14.8 2.8"/>' +
+            '</svg>'
+        },
+        pool: {
+          headerLabel: 'אימוני בריכה',
+          badgeLabel: 'בריכה',
+          badgeClass: '',
+          iconSvg:
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2AA8A8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>' +
+            '<path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>' +
+            '<circle cx="9" cy="6" r="2" fill="#F08A5D" stroke="#720A2E" stroke-width="1.5"/>' +
+            '</svg>'
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      const headerClientName = document.getElementById('headerClientName');
+      const headerClientTrack = document.getElementById('headerClientTrack');
+      const profileInitial = document.getElementById('profileInitial');
+
+      const profileTriggerBtn = document.getElementById('profileTriggerBtn');
+      const profilePopover = document.getElementById('profilePopover');
+      const popoverCloseBtn = document.getElementById('popoverCloseBtn');
+      const clientNameInput = document.getElementById('clientNameInput');
+      const trackOptionBtns = Array.from(document.querySelectorAll('[data-track-option]'));
+
+      let clientState = {
+        fullName: 'נועה לוי',
+        tracks: ['surf', 'studio-pro']
+      };
+
+      try {
+        const savedClient = JSON.parse(localStorage.getItem(CLIENT_STORAGE_KEY) || 'null');
+        if (savedClient && typeof savedClient.fullName === 'string') {
+          if (Array.isArray(savedClient.tracks)) {
+            const validTracks = savedClient.tracks.filter(function (k) { return Boolean(TRACK_CONFIG[k]); });
+            if (validTracks.length > 0) {
+              clientState = { fullName: savedClient.fullName, tracks: validTracks };
+            }
+          } else if (TRACK_CONFIG[savedClient.track]) {
+            clientState = { fullName: savedClient.fullName, tracks: [savedClient.track] };
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+
+      function getClientInitials(fullName) {
+        const parts = fullName.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+          return parts[0].charAt(0) + parts[parts.length - 1].charAt(0);
+        }
+        return parts.length === 1 ? parts[0].charAt(0) : 'ש';
+      }
+
+      function renderClientHeader() {
+        const trimmedName = (clientState.fullName || '').trim() || 'שם הלקוח';
+        const initials = getClientInitials(trimmedName);
+        const activeTracks = clientState.tracks.length ? clientState.tracks : ['surf'];
+        const trackLabels = activeTracks.map(function (k) {
+          return (TRACK_CONFIG[k] && TRACK_CONFIG[k].headerLabel) || '';
+        }).filter(Boolean);
+
+        if (headerClientName) headerClientName.textContent = trimmedName;
+        if (headerClientTrack) {
+          headerClientTrack.innerHTML = '';
+          trackLabels.forEach(function (label, index) {
+            if (index > 0) {
+              const dot = document.createElement('span');
+              dot.className = 'track-dot';
+              dot.setAttribute('aria-hidden', 'true');
+              dot.textContent = '•';
+              headerClientTrack.appendChild(dot);
+            }
+            headerClientTrack.appendChild(document.createTextNode(label));
+          });
+          headerClientTrack.title = trackLabels.join(' • ');
+        }
+        if (profileInitial) profileInitial.textContent = initials;
+        if (clientNameInput && document.activeElement !== clientNameInput) {
+          clientNameInput.value = clientState.fullName;
+        }
+
+        trackOptionBtns.forEach(function (btn) {
+          btn.classList.toggle('is-selected', activeTracks.indexOf(btn.dataset.trackOption) !== -1);
+        });
+
+        try {
+          localStorage.setItem(CLIENT_STORAGE_KEY, JSON.stringify(clientState));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function togglePopover(forceOpen) {
+        if (!profilePopover || !profileTriggerBtn) return;
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !profilePopover.classList.contains('is-open');
+        profilePopover.classList.toggle('is-open', shouldOpen);
+        profileTriggerBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      }
+
+      if (profileTriggerBtn) {
+        profileTriggerBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          togglePopover();
+        });
+      }
+
+      if (popoverCloseBtn) {
+        popoverCloseBtn.addEventListener('click', function () {
+          togglePopover(false);
+        });
+      }
+
+      if (clientNameInput) {
+        clientNameInput.addEventListener('input', function () {
+          clientState.fullName = clientNameInput.value;
+          renderClientHeader();
+        });
+      }
+
+      trackOptionBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.trackOption;
+          if (!TRACK_CONFIG[key]) return;
+          const idx = clientState.tracks.indexOf(key);
+          if (idx !== -1) {
+            if (clientState.tracks.length > 1) {
+              clientState.tracks.splice(idx, 1);
+            }
+          } else {
+            clientState.tracks.push(key);
+          }
+          renderClientHeader();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (profilePopover && profilePopover.classList.contains('is-open')) {
+          if (!profilePopover.contains(e.target) && profileTriggerBtn && !profileTriggerBtn.contains(e.target)) {
+            togglePopover(false);
+          }
+        }
+      });
+
+      function setActiveTab(tabKey) {
+        const targetTab = tabs.find(function (t) { return t.dataset.tab === tabKey; }) || tabs[0];
+        if (!targetTab) return;
+        const resolvedKey = targetTab.dataset.tab;
+
+        tabs.forEach(function (btn) {
+          const isMatch = btn.dataset.tab === resolvedKey;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        panels.forEach(function (panel) {
+          const isMatch = panel.id === 'panel-' + resolvedKey;
+          panel.classList.toggle('is-active', isMatch);
+          panel.hidden = !isMatch;
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEY, resolvedKey);
+        } catch (e) {
+          // Ignore storage errors in sandboxed contexts
+        }
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveTab(btn.dataset.tab);
+        });
+      });
+
+      let initialTab = 'training';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && tabs.some(function (t) { return t.dataset.tab === saved; })) {
+          initialTab = saved;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+
+      renderClientHeader();
+      setActiveTab(initialTab);
+    })();
+  </script>
+</body>
+</html>
