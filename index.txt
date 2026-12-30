@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SHIKMASTER" />
+  <title>SHIKMASTER — אפליקציית לקוחות</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream-50: #FDFBF7;
+      --cream: #FAF6F0;
+      --cream-200: #F2EAE0;
+      --cream-300: #E6DACB;
+      --border-soft: #ECE2D5;
+
+      --burgundy-50: #FBF0F3;
+      --burgundy-100: #F5D9E1;
+      --burgundy-600: #8A113B;
+      --burgundy: #720A2E;
+      --burgundy-dark: #560722;
+      --burgundy-900: #420519;
+
+      --ocean-50: #EAF8F8;
+      --ocean-100: #CBEFEF;
+      --ocean-500: #35B8B8;
+      --ocean: #2AA8A8;
+      --ocean-700: #1E8585;
+
+      --coral-200: #FAD4C0;
+      --coral-400: #F49D74;
+      --coral: #F08A5D;
+      --coral-600: #DF7242;
+
+      --ink: #1E232A;
+      --ink-muted: #5C5550;
+      --white: #FFFFFF;
+
+      --bottom-bar-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--cream-200);
+      color: var(--ink);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Amatic SC', 'Heebo', cursive;
+      letter-spacing: 0.02em;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--cream-300);
+      border-right: 1px solid var(--cream-300);
+    }
+
+    @media (max-width: 480px) {
+      html, body {
+        background-color: var(--white);
+      }
+      .app-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 246, 240, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(230, 218, 203, 0.8);
+      padding: max(14px, env(safe-area-inset-top)) 16px 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Amatic SC', 'Heebo', cursive;
+      font-size: 31px;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+    }
+
+    .client-meta {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      line-height: 1.25;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .client-fullname {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .client-meta-dot {
+      color: var(--coral);
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .client-track-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ocean-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .track-dot {
+      color: var(--coral);
+      font-weight: 800;
+      margin: 0 4px;
+    }
+
+    /* Circular Client Profile Avatar */
+    .profile-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .profile-trigger {
+      position: relative;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--coral);
+      background-color: var(--burgundy);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .profile-trigger:hover {
+      background-color: var(--burgundy-dark);
+      transform: scale(1.04);
+    }
+
+    .profile-trigger:focus-visible {
+      outline: 2px solid var(--ocean);
+      outline-offset: 2px;
+    }
+
+    .profile-initial {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    /* Profile & Live Account Popover */
+    .profile-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: min(310px, calc(100vw - 28px));
+      background-color: var(--white);
+      border: 1.5px solid var(--burgundy);
+      box-shadow: -5px 5px 0px var(--coral);
+      padding: 14px;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100dvh - 100px);
+      overflow-y: auto;
+    }
+
+    .profile-popover.is-open {
+      display: flex;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 8px;
+    }
+
+    .popover-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .popover-close {
+      appearance: none;
+      background: none;
+      border: 1px solid var(--cream-300);
+      color: var(--burgundy);
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .popover-close:hover {
+      background-color: var(--cream);
+    }
+
+    .popover-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .popover-input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--cream-300);
+      background-color: var(--cream-50);
+      color: var(--ink);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0px;
+    }
+
+    .popover-input:focus {
+      outline: 2px solid var(--ocean);
+      border-color: var(--ocean);
+    }
+
+    .popover-error {
+      font-size: 12px;
+      color: var(--burgundy);
+      background-color: var(--burgundy-50);
+      border: 1px solid var(--burgundy-100);
+      padding: 7px 9px;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .popover-error.is-visible {
+      display: block;
+    }
+
+    .popover-success {
+      font-size: 12px;
+      color: var(--ocean-700);
+      background-color: var(--ocean-50);
+      border: 1px solid var(--ocean-100);
+      padding: 7px 9px;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .popover-success.is-visible {
+      display: block;
+    }
+
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      padding: 10px 14px;
+      background-color: var(--burgundy);
+      color: var(--white);
+      border: 1.5px solid var(--burgundy);
+      box-shadow: -3px 3px 0px var(--coral);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      border-radius: 0px;
+      transition: background-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--burgundy-dark);
+    }
+
+    .btn-primary:active {
+      transform: translate(-1px, 1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      padding: 8px 12px;
+      background-color: var(--white);
+      color: var(--burgundy);
+      border: 1px solid var(--cream-300);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 0px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--cream);
+      border-color: var(--burgundy);
+    }
+
+    .btn-ocean {
+      appearance: none;
+      padding: 8px 12px;
+      background-color: var(--ocean);
+      color: var(--white);
+      border: 1px solid var(--ocean-700);
+      box-shadow: -2px 2px 0px var(--burgundy);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border-radius: 0px;
+    }
+
+    .btn-ocean:hover {
+      background-color: var(--ocean-700);
+    }
+
+    .btn-ocean:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .popover-divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      margin: 2px 0;
+    }
+
+    .account-summary {
+      background-color: var(--cream);
+      border: 1px solid var(--border-soft);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .account-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .account-email {
+      font-size: 12px;
+      color: var(--ink-muted);
+      direction: ltr;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .popover-actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .popover-actions-row > button {
+      flex: 1;
+    }
+
+    .admin-box {
+      background-color: var(--ocean-50);
+      border: 1px solid var(--ocean-100);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .admin-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ocean-700);
+    }
+
+    .client-list-results {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .client-pick-btn {
+      appearance: none;
+      width: 100%;
+      text-align: right;
+      padding: 7px 9px;
+      border: 1px solid var(--cream-300);
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .client-pick-btn:hover {
+      border-color: var(--burgundy);
+      background-color: var(--cream);
+    }
+
+    .client-pick-btn.is-selected {
+      background-color: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+    }
+
+    /* Main Tab Content Area */
+    .app-main {
+      flex: 1;
+      padding: 18px 16px calc(var(--bottom-bar-height) + env(safe-area-inset-bottom) + 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Live Connection Bar */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background-color: var(--cream-50);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--coral);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.is-live {
+      background-color: var(--ocean);
+    }
+
+    .sync-dot.is-error {
+      background-color: var(--burgundy);
+    }
+
+    .sync-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-refresh-btn {
+      appearance: none;
+      background: var(--white);
+      border: 1px solid var(--cream-300);
+      color: var(--burgundy);
+      padding: 4px 10px;
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sync-refresh-btn:hover {
+      background-color: var(--cream);
+      border-color: var(--burgundy);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .tab-panel.is-active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SHIKMASTER Sharp Editorial Cards */
+    .shik-card {
+      background-color: var(--cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 0px;
+      padding: 20px 18px;
+    }
+
+    .shik-card-white {
+      background-color: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: 0px;
+      padding: 16px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ocean-700);
+      background-color: var(--ocean-50);
+      border: 1px solid var(--ocean-100);
+      padding: 3px 9px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-family: 'Amatic SC', 'Heebo', cursive;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.02;
+      margin-bottom: 8px;
+    }
+
+    .section-lead {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .accent-divider {
+      width: 44px;
+      height: 3px;
+      background-color: var(--coral);
+      margin: 12px 0;
+    }
+
+    .block-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .block-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .block-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ocean-700);
+      background-color: var(--ocean-50);
+      border: 1px solid var(--ocean-100);
+      padding: 2px 8px;
+    }
+
+    .login-callout {
+      background-color: var(--burgundy-50);
+      border: 1px solid var(--burgundy-100);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .login-callout-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .login-callout-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Data Lists & Cards */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .data-item {
+      background-color: var(--cream-50);
+      border: 1px solid var(--border-soft);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .data-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .data-item-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .data-item-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      background-color: var(--ocean-50);
+      color: var(--ocean-700);
+      border: 1px solid var(--ocean-100);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .data-item-badge.coral {
+      background-color: var(--burgundy-50);
+      color: var(--burgundy);
+      border-color: var(--burgundy-100);
+    }
+
+    .data-item-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .data-item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--cream-300);
+    }
+
+    .price-tag {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      appearance: none;
+      padding: 6px 11px;
+      border: 1px solid var(--cream-300);
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: 'Heebo', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-chip.is-active {
+      background-color: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+    }
+
+    .empty-state {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 16px 10px;
+      border: 1px dashed var(--cream-300);
+      background-color: var(--cream-50);
+      line-height: 1.5;
+    }
+
+    .stage-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stage-icon-box {
+      width: 48px;
+      height: 48px;
+      background-color: var(--burgundy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: -4px 4px 0px var(--coral);
+      flex-shrink: 0;
+    }
+
+    .stage-icon-box.ocean {
+      background-color: var(--ocean);
+      color: var(--white);
+    }
+
+    .stage-meta-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 2px;
+    }
+
+    .stage-meta-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: min(440px, calc(100vw - 32px));
+      background-color: var(--burgundy);
+      color: var(--white);
+      border: 1.5px solid var(--coral);
+      box-shadow: -4px 4px 0px var(--coral);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 80;
+      display: none;
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      display: block;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 50;
+      background-color: rgba(250, 246, 240, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--cream-300);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid var(--cream-300);
+      background-color: var(--white);
+      border-radius: 0px;
+      color: var(--burgundy);
+      padding: 9px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: var(--cream-50);
+      border-color: var(--burgundy);
+    }
+
+    .nav-tab:active {
+      transform: translate(-1px, 1px);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--ocean);
+      outline-offset: 2px;
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+      box-shadow: -3px 3px 0px var(--coral);
+      transform: translate(1px, -1px);
+    }
+
+    .nav-tab-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-tab-label {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo">
+          <img src="logo.png" alt="לוגו SHIKMASTER" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SHIKMASTER</span>
+          <div class="client-meta">
+            <span id="headerClientName" class="client-fullname">אורח</span>
+            <span class="client-meta-dot" aria-hidden="true">•</span>
+            <span id="headerClientTrack" class="client-track-text">התחברות לחשבון</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular Client Profile Avatar -->
+      <div class="profile-wrap">
+        <button
+          id="profileTriggerBtn"
+          type="button"
+          class="profile-trigger"
+          aria-expanded="false"
+          aria-controls="profilePopover"
+          aria-label="חשבון לקוח והתחברות"
+        >
+          <span id="profileInitial" class="profile-initial">ש</span>
+        </button>
+
+        <div id="profilePopover" class="profile-popover" role="dialog" aria-label="חשבון SHIKMASTER">
+          <div class="popover-header">
+            <span class="popover-title">חשבון SHIKMASTER</span>
+            <button id="popoverCloseBtn" type="button" class="popover-close" aria-label="סגירה">×</button>
+          </div>
+
+          <!-- Logged-out View: Cognito Login -->
+          <form id="loginForm" style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <label for="loginEmail" class="popover-label">אימייל</label>
+              <input id="loginEmail" type="email" class="popover-input" placeholder="name@example.com" dir="ltr" autocomplete="email" required />
+            </div>
+            <div>
+              <label for="loginPassword" class="popover-label">סיסמה</label>
+              <input id="loginPassword" type="password" class="popover-input" placeholder="••••••••" dir="ltr" autocomplete="current-password" required />
+            </div>
+            <div id="loginError" class="popover-error" role="alert"></div>
+            <button id="loginSubmitBtn" type="submit" class="btn-primary">התחברות לנתונים האישיים</button>
+          </form>
+
+          <!-- Logged-in View -->
+          <div id="accountView" style="display:none; flex-direction:column; gap:10px;">
+            <div class="account-summary">
+              <div id="accountNameText" class="account-name"></div>
+              <div id="accountEmailText" class="account-email"></div>
+            </div>
+
+            <!-- Admin Client Switcher (shown ONLY if server grants /admin/clients) -->
+            <div id="adminClientBox" class="admin-box" style="display:none;">
+              <div class="admin-box-title">מצב מנהלת — חיפוש לקוח חי</div>
+              <input id="adminClientSearch" type="text" class="popover-input" placeholder="חיפוש לפי שם (למשל Oday Adamti)" />
+              <div id="adminClientList" class="client-list-results"></div>
+              <button id="adminResetMeBtn" type="button" class="btn-secondary" style="display:none;">חזרה לחשבון שלי</button>
+            </div>
+
+            <div class="popover-actions-row">
+              <button id="accountRefreshBtn" type="button" class="btn-secondary">רענן מהשרת</button>
+              <button id="logoutBtn" type="button" class="btn-secondary">התנתקות</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Tab Views -->
+    <main class="app-main">
+      <!-- Live API Connection Status Strip -->
+      <div class="sync-bar" aria-live="polite">
+        <div class="sync-status">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncText" class="sync-text">מתחבר לשרת SHIKMASTER...</span>
+        </div>
+        <button id="syncRefreshBtn" type="button" class="sync-refresh-btn">רענן</button>
+      </div>
+
+      <!-- Tab 1: האימונים שלי -->
+      <section id="panel-training" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-training">
+        <div class="shik-card">
+          <span class="section-kicker">SHIKMASTER • אימונים</span>
+          <h1 class="section-heading">האימונים שלי</h1>
+          <div class="accent-divider"></div>
+          <p class="section-lead">
+            הנתונים כאן נמשכים ישירות מהשרת החי של SHIKMASTER. כל הרשמה חדשה מתעדכנת אוטומטית.
+          </p>
+        </div>
+
+        <!-- Prompt when not authenticated -->
+        <div id="trainingLoginCallout" class="login-callout">
+          <div class="login-callout-title">כדי לראות את האימונים וההרשמות האישיות שלך</div>
+          <div class="login-callout-desc">
+            התחברי לחשבון SHIKMASTER כדי למשוך בזמן אמת את ההרשמות, הקבוצות והאימונים הפתוחים.
+          </div>
+          <button id="openLoginFromTrainingBtn" type="button" class="btn-primary">התחברות לחשבון</button>
+        </div>
+
+        <!-- Personal Registrations (logged in) -->
+        <div id="myRegistrationsCard" class="shik-card-white" style="display:none;">
+          <div class="block-title-row">
+            <h2 class="block-title">ההרשמות והמסלולים שלי</h2>
+            <span id="registrationsCount" class="block-count">0</span>
+          </div>
+          <div id="registrationsList" class="item-list"></div>
+        </div>
+
+        <!-- Open Events / Training Sessions (logged in) -->
+        <div id="openEventsCard" class="shik-card-white" style="display:none;">
+          <div class="block-title-row">
+            <h2 class="block-title">אימונים פתוחים להרשמה</h2>
+            <span id="eventsCount" class="block-count">0</span>
+          </div>
+          <div id="openEventsList" class="item-list"></div>
+        </div>
+
+        <!-- Public Registration Menu / Tracks -->
+        <div class="shik-card-white">
+          <div class="block-title-row">
+            <h2 class="block-title">מסלולי המועדון (חי מהדאטה בייס)</h2>
+            <span id="tracksCount" class="block-count">0</span>
+          </div>
+          <div id="tracksMenuList" class="item-list">
+            <div class="empty-state">טוען מסלולים מהשרת...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: מנויים ומוצרים -->
+      <section id="panel-shop" class="tab-panel" role="tabpanel" aria-labelledby="tab-shop" hidden>
+        <div class="shik-card">
+          <span class="section-kicker">SHIKMASTER • חנות ומנויים</span>
+          <h1 class="section-heading">מנויים ומוצרים</h1>
+          <div class="accent-divider"></div>
+          <p class="section-lead">
+            קטלוג המנויים, הכרטיסיות והציוד נמשך ישירות מ-DynamoDB בזמן אמת.
+          </p>
+        </div>
+
+        <div class="shik-card-white">
+          <div class="block-title-row">
+            <h2 class="block-title">קטלוג חי</h2>
+            <span id="catalogCount" class="block-count">0</span>
+          </div>
+          <div id="catalogFilters" class="filter-chips"></div>
+          <div id="catalogList" class="item-list">
+            <div class="empty-state">טוען קטלוג מהשרת...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: תחזית גלים -->
+      <section id="panel-waves" class="tab-panel" role="tabpanel" aria-labelledby="tab-waves" hidden>
+        <div class="shik-card">
+          <span class="section-kicker">SHIKMASTER • ים ותנאים</span>
+          <h1 class="section-heading">תחזית גלים</h1>
+          <div class="accent-divider"></div>
+          <p class="section-lead">
+            כאן תופיע תחזית הגלים, כיווני הרוח ותנאי הים העדכניים לחופי האימון שלנו.
+          </p>
+        </div>
+
+        <div class="shik-card-white">
+          <div class="stage-badge-row">
+            <div class="stage-icon-box ocean" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+              </svg>
+            </div>
+            <div>
+              <div class="stage-meta-title">פיצ׳ר חדש לאפליקציית הלקוחות</div>
+              <div class="stage-meta-desc">אזור זה אינו קיים באפליקציה הישנה ונבנה אותו מאפס לפי החופים והנתונים שתבחרי.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" role="tablist" aria-label="ניווט ראשי">
+      <button id="tab-training" type="button" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="panel-training" data-tab="training">
+        <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="1" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <path d="m9 16 2 2 4-4" />
+        </svg>
+        <span class="nav-tab-label">האימונים שלי</span>
+      </button>
+
+      <button id="tab-shop" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-shop" data-tab="shop">
+        <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V6l-3-4Z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="nav-tab-label">מנויים ומוצרים</span>
+      </button>
+
+      <button id="tab-waves" type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-waves" data-tab="waves">
+        <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        </svg>
+        <span class="nav-tab-label">תחזית גלים</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const API_BASE = 'https://2mhwrhcw77.execute-api.il-central-1.amazonaws.com';
+      const COGNITO_ENDPOINT = 'https://cognito-idp.il-central-1.amazonaws.com/';
+      const COGNITO_CLIENT_ID = '3t9jrt427upnvlsn6hqd5833er';
+
+      const STORAGE_TAB_KEY = 'shikmaster_clients_active_tab';
+      const STORAGE_AUTH_KEY = 'shikmaster_clients_auth';
+
+      const state = {
+        auth: null, // { idToken, accessToken, refreshToken, email }
+        me: null,
+        selectedClient: null, // admin viewing specific client (e.g. Oday Adamti)
+        adminClients: [],
+        adminRegistrations: [],
+        isAdmin: false,
+        tracks: [],
+        catalogItems: [],
+        catalogCategory: 'all',
+        registrations: [],
+        openEvents: [],
+        cartItems: []
+      };
+
+      // DOM refs
+      const headerClientName = document.getElementById('headerClientName');
+      const headerClientTrack = document.getElementById('headerClientTrack');
+      const profileInitial = document.getElementById('profileInitial');
+      const profileTriggerBtn = document.getElementById('profileTriggerBtn');
+      const profilePopover = document.getElementById('profilePopover');
+      const popoverCloseBtn = document.getElementById('popoverCloseBtn');
+
+      const loginForm = document.getElementById('loginForm');
+      const loginEmail = document.getElementById('loginEmail');
+      const loginPassword = document.getElementById('loginPassword');
+      const loginError = document.getElementById('loginError');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+      const accountView = document.getElementById('accountView');
+      const accountNameText = document.getElementById('accountNameText');
+      const accountEmailText = document.getElementById('accountEmailText');
+      const accountRefreshBtn = document.getElementById('accountRefreshBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      const adminClientBox = document.getElementById('adminClientBox');
+      const adminClientSearch = document.getElementById('adminClientSearch');
+      const adminClientList = document.getElementById('adminClientList');
+      const adminResetMeBtn = document.getElementById('adminResetMeBtn');
+
+      const syncDot = document.getElementById('syncDot');
+      const syncText = document.getElementById('syncText');
+      const syncRefreshBtn = document.getElementById('syncRefreshBtn');
+
+      const trainingLoginCallout = document.getElementById('trainingLoginCallout');
+      const openLoginFromTrainingBtn = document.getElementById('openLoginFromTrainingBtn');
+      const myRegistrationsCard = document.getElementById('myRegistrationsCard');
+      const registrationsCount = document.getElementById('registrationsCount');
+      const registrationsList = document.getElementById('registrationsList');
+      const openEventsCard = document.getElementById('openEventsCard');
+      const eventsCount = document.getElementById('eventsCount');
+      const openEventsList = document.getElementById('openEventsList');
+      const tracksCount = document.getElementById('tracksCount');
+      const tracksMenuList = document.getElementById('tracksMenuList');
+
+      const catalogCount = document.getElementById('catalogCount');
+      const catalogFilters = document.getElementById('catalogFilters');
+      const catalogList = document.getElementById('catalogList');
+
+      const toastEl = document.getElementById('toast');
+      const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      function setSyncStatus(mode, text) {
+        if (!syncDot || !syncText) return;
+        syncDot.classList.toggle('is-live', mode === 'live');
+        syncDot.classList.toggle('is-error', mode === 'error');
+        syncText.textContent = text;
+      }
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getInitials(name) {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+        if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+        return 'ש';
+      }
+
+      function extractPersonName(obj) {
+        if (!obj || typeof obj !== 'object') return '';
+        const direct = obj.fullName || obj.name || obj.displayName || obj.clientName || '';
+        if (direct && String(direct).trim()) return String(direct).trim();
+        const first = obj.firstName || obj.given_name || '';
+        const last = obj.lastName || obj.family_name || '';
+        return (first + ' ' + last).trim();
+      }
+
+      function asArray(payload, candidateKeys) {
+        if (Array.isArray(payload)) return payload;
+        if (!payload || typeof payload !== 'object') return [];
+        const keys = candidateKeys || ['items', 'data', 'results', 'products', 'categories', 'events', 'registrations', 'programs', 'tracks', 'clients', 'menu'];
+        for (let i = 0; i < keys.length; i++) {
+          if (Array.isArray(payload[keys[i]])) return payload[keys[i]];
+        }
+        return [];
+      }
+
+      function formatPrice(value) {
+        if (value == null || value === '') return '';
+        const num = Number(value);
+        if (!Number.isNaN(num)) return '₪' + num.toLocaleString('he-IL');
+        return String(value);
+      }
+
+      function formatDateTime(val) {
+        if (!val) return '';
+        const d = new Date(val);
+        if (Number.isNaN(d.getTime())) return String(val);
+        return d.toLocaleDateString('he-IL', { weekday: 'short', day: '2-digit', month: '2-digit' }) +
+          ' • ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function saveAuth(auth) {
+        state.auth = auth;
+        try {
+          if (auth) localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(auth));
+          else localStorage.removeItem(STORAGE_AUTH_KEY);
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function loadAuth() {
+        try {
+          const raw = localStorage.getItem(STORAGE_AUTH_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.idToken) return parsed;
+        } catch (e) {
+          // Ignore storage errors
+        }
+        return null;
+      }
+
+      function isTokenExpired(token) {
+        try {
+          const payloadPart = token.split('.')[1];
+          const normalized = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
+          const decoded = JSON.parse(atob(normalized));
+          return typeof decoded.exp === 'number' && decoded.exp * 1000 < Date.now() + 30000;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function cognitoInitiateAuth(email, password) {
+        const res = await fetch(COGNITO_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-amz-json-1.1',
+            'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth'
+          },
+          body: JSON.stringify({
+            AuthFlow: 'USER_PASSWORD_AUTH',
+            ClientId: COGNITO_CLIENT_ID,
+            AuthParameters: {
+              USERNAME: email,
+              PASSWORD: password
+            }
+          })
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok) {
+          const msg = data.message || data.__type || 'שגיאת התחברות';
+          throw new Error(msg);
+        }
+        if (data.ChallengeName) {
+          throw new Error('נדרשת השלמת אימות נוסף (' + data.ChallengeName + ').');
+        }
+        const result = data.AuthenticationResult || {};
+        if (!result.IdToken) {
+          throw new Error('לא התקבל טוקן אימות מהשרת.');
+        }
+        return {
+          idToken: result.IdToken,
+          accessToken: result.AccessToken || '',
+          refreshToken: result.RefreshToken || '',
+          email: email
+        };
+      }
+
+      async function cognitoRefreshToken(refreshToken, email) {
+        const res = await fetch(COGNITO_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-amz-json-1.1',
+            'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth'
+          },
+          body: JSON.stringify({
+            AuthFlow: 'REFRESH_TOKEN_AUTH',
+            ClientId: COGNITO_CLIENT_ID,
+            AuthParameters: {
+              REFRESH_TOKEN: refreshToken
+            }
+          })
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok || !data.AuthenticationResult || !data.AuthenticationResult.IdToken) {
+          return null;
+        }
+        return {
+          idToken: data.AuthenticationResult.IdToken,
+          accessToken: data.AuthenticationResult.AccessToken || '',
+          refreshToken: refreshToken,
+          email: email
+        };
+      }
+
+      async function apiFetch(path, options) {
+        const opts = Object.assign({}, options || {});
+        opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+        if (opts.auth !== false && state.auth && state.auth.idToken) {
+          opts.headers.Authorization = 'Bearer ' + state.auth.idToken;
+        }
+        delete opts.auth;
+
+        const res = await fetch(API_BASE + path, opts);
+        if (res.status === 401 && state.auth) {
+          throw Object.assign(new Error('פג תוקף ההתחברות. יש להתחבר מחדש.'), { status: 401 });
+        }
+        const text = await res.text();
+        let json = null;
+        try { json = text ? JSON.parse(text) : null; } catch (e) { json = null; }
+        if (!res.ok) {
+          const msg = (json && (json.message || json.error)) || ('שגיאת שרת (' + res.status + ')');
+          throw Object.assign(new Error(msg), { status: res.status });
+        }
+        return json;
+      }
+
+      function renderHeader() {
+        const activeEntity = state.selectedClient || state.me;
+        const fullName = activeEntity ? (extractPersonName(activeEntity) || (state.auth && state.auth.email) || 'לקוח') : 'אורח';
+        const initials = activeEntity ? getInitials(fullName) : 'ש';
+
+        const activeRegs = state.selectedClient
+          ? state.adminRegistrations.filter(function (r) {
+              const cid = state.selectedClient.clientId || state.selectedClient.id || state.selectedClient.userId;
+              const name = extractPersonName(state.selectedClient).toLowerCase();
+              return (cid && (r.clientId === cid || r.userId === cid)) ||
+                (name && JSON.stringify(r).toLowerCase().indexOf(name) !== -1);
+            })
+          : state.registrations;
+
+        const trackLabels = [];
+        activeRegs.forEach(function (r) {
+          const label = r.programName || r.trackName || r.programTitle || r.title || r.name || '';
+          if (label && trackLabels.indexOf(label) === -1) trackLabels.push(label);
+        });
+
+        if (headerClientName) headerClientName.textContent = fullName;
+        if (profileInitial) profileInitial.textContent = initials;
+
+        if (headerClientTrack) {
+          headerClientTrack.innerHTML = '';
+          if (!activeEntity) {
+            headerClientTrack.textContent = 'התחברות לחשבון';
+            headerClientTrack.title = 'התחברות לחשבון';
+          } else if (trackLabels.length > 0) {
+            trackLabels.forEach(function (label, idx) {
+              if (idx > 0) {
+                const dot = document.createElement('span');
+                dot.className = 'track-dot';
+                dot.setAttribute('aria-hidden', 'true');
+                dot.textContent = '•';
+                headerClientTrack.appendChild(dot);
+              }
+              headerClientTrack.appendChild(document.createTextNode(label));
+            });
+            headerClientTrack.title = trackLabels.join(' • ');
+          } else {
+            headerClientTrack.textContent = state.selectedClient ? 'תצוגת מנהלת' : 'מחובר לחשבון';
+            headerClientTrack.title = '';
+          }
+        }
+
+        const loggedIn = Boolean(state.auth && state.auth.idToken);
+        if (loginForm) loginForm.style.display = loggedIn ? 'none' : 'flex';
+        if (accountView) accountView.style.display = loggedIn ? 'flex' : 'none';
+        if (trainingLoginCallout) trainingLoginCallout.style.display = loggedIn ? 'none' : 'flex';
+        if (myRegistrationsCard) myRegistrationsCard.style.display = loggedIn ? 'block' : 'none';
+        if (openEventsCard) openEventsCard.style.display = loggedIn ? 'block' : 'none';
+
+        if (loggedIn) {
+          if (accountNameText) accountNameText.textContent = extractPersonName(state.me) || state.auth.email || 'לקוח מחובר';
+          if (accountEmailText) accountEmailText.textContent = (state.me && state.me.email) || state.auth.email || '';
+        }
+
+        if (adminClientBox) {
+          adminClientBox.style.display = state.isAdmin ? 'flex' : 'none';
+        }
+        if (adminResetMeBtn) {
+          adminResetMeBtn.style.display = state.selectedClient ? 'block' : 'none';
+        }
+      }
+
+      function renderAdminClientList() {
+        if (!adminClientList) return;
+        const q = (adminClientSearch && adminClientSearch.value || '').trim().toLowerCase();
+        const filtered = state.adminClients.filter(function (c) {
+          if (!q) return true;
+          return JSON.stringify(c).toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 30);
+
+        if (filtered.length === 0) {
+          adminClientList.innerHTML = '<div class="empty-state" style="padding:8px;">לא נמצאו לקוחות תואמים.</div>';
+          return;
+        }
+
+        const selectedId = state.selectedClient && (state.selectedClient.clientId || state.selectedClient.id || state.selectedClient.userId);
+        adminClientList.innerHTML = '';
+        filtered.forEach(function (client) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const cId = client.clientId || client.id || client.userId;
+          btn.className = 'client-pick-btn' + (selectedId && cId === selectedId ? ' is-selected' : '');
+          const name = extractPersonName(client) || client.email || cId || 'לקוח';
+          btn.textContent = name + (client.email && name !== client.email ? ' • ' + client.email : '');
+          btn.addEventListener('click', function () {
+            state.selectedClient = client;
+            renderHeader();
+            renderRegistrations();
+            renderAdminClientList();
+            showToast('מוצגים הנתונים של ' + name);
+          });
+          adminClientList.appendChild(btn);
+        });
+      }
+
+      function renderTracksMenu() {
+        if (!tracksMenuList || !tracksCount) return;
+        const items = state.tracks;
+        tracksCount.textContent = String(items.length);
+        if (!items.length) {
+          tracksMenuList.innerHTML = '<div class="empty-state">לא נמצאו מסלולים זמינים כרגע מהשרת.</div>';
+          return;
+        }
+        tracksMenuList.innerHTML = items.map(function (t) {
+          const title = t.title || t.name || t.label || t.programName || 'מסלול';
+          const desc = t.description || t.subtitle || t.location || '';
+          const badge = t.category || t.type || '';
+          return '<div class="data-item">' +
+            '<div class="data-item-top">' +
+              '<div class="data-item-title">' + escapeHtml(title) + '</div>' +
+              (badge ? '<span class="data-item-badge">' + escapeHtml(badge) + '</span>' : '') +
+            '</div>' +
+            (desc ? '<div class="data-item-meta">' + escapeHtml(desc) + '</div>' : '') +
+          '</div>';
+        }).join('');
+      }
+
+      function renderRegistrations() {
+        if (!registrationsList || !registrationsCount) return;
+        const list = state.selectedClient
+          ? state.adminRegistrations.filter(function (r) {
+              const cid = state.selectedClient.clientId || state.selectedClient.id || state.selectedClient.userId;
+              const name = extractPersonName(state.selectedClient).toLowerCase();
+              return (cid && (r.clientId === cid || r.userId === cid)) ||
+                (name && JSON.stringify(r).toLowerCase().indexOf(name) !== -1);
+            })
+          : state.registrations;
+
+        registrationsCount.textContent = String(list.length);
+        if (!list.length) {
+          registrationsList.innerHTML = '<div class="empty-state">אין כרגע הרשמות פעילות להצגה.</div>';
+          return;
+        }
+
+        registrationsList.innerHTML = list.map(function (r) {
+          const title = r.programName || r.trackName || r.title || r.name || 'הרשמה';
+          const status = r.status || r.paymentStatus || 'פעיל';
+          const dateStr = formatDateTime(r.createdAt || r.startDate || r.date);
+          const metaParts = [];
+          if (r.location) metaParts.push(r.location);
+          if (dateStr) metaParts.push(dateStr);
+          if (r.participantName || r.clientName) metaParts.push(r.participantName || r.clientName);
+
+          return '<div class="data-item">' +
+            '<div class="data-item-top">' +
+              '<div class="data-item-title">' + escapeHtml(title) + '</div>' +
+              '<span class="data-item-badge coral">' + escapeHtml(status) + '</span>' +
+            '</div>' +
+            (metaParts.length ? '<div class="data-item-meta">' + escapeHtml(metaParts.join(' • ')) + '</div>' : '') +
+          '</div>';
+        }).join('');
+      }
+
+      function renderOpenEvents() {
+        if (!openEventsList || !eventsCount) return;
+        const list = state.openEvents;
+        eventsCount.textContent = String(list.length);
+        if (!list.length) {
+          openEventsList.innerHTML = '<div class="empty-state">אין כרגע אימונים פתוחים להרשמה.</div>';
+          return;
+        }
+
+        openEventsList.innerHTML = '';
+        list.forEach(function (ev) {
+          const eventId = ev.eventId || ev.id;
+          const title = ev.title || ev.name || ev.eventType || 'אימון';
+          const dateStr = formatDateTime(ev.startTime || ev.start || ev.date);
+          const spots = ev.availableSpots != null ? 'מקומות פנויים: ' + ev.availableSpots : '';
+          const metaParts = [dateStr, ev.location || '', spots].filter(Boolean);
+
+          const card = document.createElement('div');
+          card.className = 'data-item';
+          card.innerHTML =
+            '<div class="data-item-top">' +
+              '<div class="data-item-title">' + escapeHtml(title) + '</div>' +
+              (ev.eventType ? '<span class="data-item-badge">' + escapeHtml(ev.eventType) + '</span>' : '') +
+            '</div>' +
+            (metaParts.length ? '<div class="data-item-meta">' + escapeHtml(metaParts.join(' • ')) + '</div>' : '') +
+            '<div class="data-item-footer">' +
+              '<span class="price-tag">' + escapeHtml(formatPrice(ev.price)) + '</span>' +
+            '</div>';
+
+          if (eventId) {
+            const bookBtn = document.createElement('button');
+            bookBtn.type = 'button';
+            bookBtn.className = 'btn-ocean';
+            bookBtn.textContent = 'הרשמה לאימון';
+            bookBtn.addEventListener('click', async function () {
+              bookBtn.disabled = true;
+              bookBtn.textContent = 'רושם...';
+              try {
+                await apiFetch('/bookings', {
+                  method: 'POST',
+                  body: JSON.stringify({ eventId: eventId })
+                });
+                showToast('נרשמת לאימון בהצלחה!');
+                await loadProtectedData();
+              } catch (err) {
+                showToast(err.message || 'לא ניתן לבצע הרשמה כרגע.');
+              } finally {
+                bookBtn.disabled = false;
+                bookBtn.textContent = 'הרשמה לאימון';
+              }
+            });
+            card.querySelector('.data-item-footer').appendChild(bookBtn);
+          }
+
+          openEventsList.appendChild(card);
+        });
+      }
+
+      function renderCatalog() {
+        if (!catalogList || !catalogFilters || !catalogCount) return;
+        const allItems = state.catalogItems;
+        const categories = ['all'];
+        allItems.forEach(function (item) {
+          const cat = item.categoryName || item.category || '';
+          if (cat && categories.indexOf(cat) === -1) categories.push(cat);
+        });
+
+        catalogFilters.innerHTML = '';
+        if (categories.length > 1) {
+          categories.forEach(function (cat) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'filter-chip' + (state.catalogCategory === cat ? ' is-active' : '');
+            chip.textContent = cat === 'all' ? 'הכל' : cat;
+            chip.addEventListener('click', function () {
+              state.catalogCategory = cat;
+              renderCatalog();
+            });
+            catalogFilters.appendChild(chip);
+          });
+        }
+
+        const filtered = state.catalogCategory === 'all'
+          ? allItems
+          : allItems.filter(function (i) {
+              return (i.categoryName || i.category || '') === state.catalogCategory;
+            });
+
+        catalogCount.textContent = String(filtered.length);
+        if (!filtered.length) {
+          catalogList.innerHTML = '<div class="empty-state">לא נמצאו מוצרים או מנויים להצגה כרגע.</div>';
+          return;
+        }
+
+        catalogList.innerHTML = '';
+        filtered.forEach(function (item) {
+          const title = item.title || item.name || item.productName || 'פריט';
+          const desc = item.description || item.summary || '';
+          const cat = item.categoryName || item.category || '';
+          const price = formatPrice(item.price != null ? item.price : item.amount);
+
+          const card = document.createElement('div');
+          card.className = 'data-item';
+          card.innerHTML =
+            '<div class="data-item-top">' +
+              '<div class="data-item-title">' + escapeHtml(title) + '</div>' +
+              (cat ? '<span class="data-item-badge">' + escapeHtml(cat) + '</span>' : '') +
+            '</div>' +
+            (desc ? '<div class="data-item-meta">' + escapeHtml(desc) + '</div>' : '') +
+            '<div class="data-item-footer">' +
+              '<span class="price-tag">' + escapeHtml(price) + '</span>' +
+            '</div>';
+
+          if (state.auth && state.auth.idToken) {
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'btn-secondary';
+            addBtn.textContent = 'הוספה לסל';
+            addBtn.addEventListener('click', async function () {
+              const id = item.productId || item.id || title;
+              const nextCart = state.cartItems.slice();
+              const existing = nextCart.find(function (c) { return (c.productId || c.id) === id; });
+              if (existing) existing.quantity = (existing.quantity || 1) + 1;
+              else nextCart.push({ productId: id, name: title, price: item.price, quantity: 1 });
+              try {
+                await apiFetch('/cart', {
+                  method: 'PUT',
+                  body: JSON.stringify({ items: nextCart })
+                });
+                state.cartItems = nextCart;
+                showToast('"' + title + '" נוסף לסל.');
+              } catch (err) {
+                showToast(err.message || 'שגיאה בעדכון הסל.');
+              }
+            });
+            card.querySelector('.data-item-footer').appendChild(addBtn);
+          }
+
+          catalogList.appendChild(card);
+        });
+      }
+
+      function normalizeCatalog(payload) {
+        if (!payload) return [];
+        const categoryMap = {};
+        const cats = Array.isArray(payload.categories) ? payload.categories : [];
+        cats.forEach(function (c) {
+          const cid = c.categoryId || c.id;
+          if (cid) categoryMap[cid] = c.name || c.title || cid;
+        });
+        let items = asArray(payload, ['products', 'items', 'data', 'catalog']);
+        if (!items.length && Array.isArray(payload.categories)) {
+          const flattened = [];
+          payload.categories.forEach(function (c) {
+            const cName = c.name || c.title || '';
+            const nested = asArray(c, ['products', 'items', 'programs']);
+            nested.forEach(function (p) {
+              flattened.push(Object.assign({ categoryName: cName }, p));
+            });
+          });
+          items = flattened;
+        }
+        return items.map(function (it) {
+          return Object.assign({}, it, {
+            categoryName: it.categoryName || categoryMap[it.categoryId] || it.category || ''
+          });
+        });
+      }
+
+      async function loadPublicData() {
+        let okCount = 0;
+        try {
+          const menuData = await apiFetch('/registration-menu', { auth: false });
+          state.tracks = asArray(menuData, ['items', 'programs', 'tracks', 'menu', 'categories', 'data']);
+          renderTracksMenu();
+          okCount++;
+        } catch (err) {
+          tracksMenuList.innerHTML = '<div class="empty-state">לא ניתן לטעון כרגע מסלולים מהשרת.<br>' + escapeHtml(err.message) + '</div>';
+        }
+
+        try {
+          const catalogData = await apiFetch('/catalog', { auth: false });
+          state.catalogItems = normalizeCatalog(catalogData);
+          renderCatalog();
+          okCount++;
+        } catch (err) {
+          catalogList.innerHTML = '<div class="empty-state">לא ניתן לטעון כרגע את הקטלוג מהשרת.<br>' + escapeHtml(err.message) + '</div>';
+        }
+
+        return okCount;
+      }
+
+      async function loadProtectedData() {
+        if (!state.auth || !state.auth.idToken) return;
+        try {
+          const meData = await apiFetch('/users/me');
+          state.me = meData && (meData.user || meData.profile || meData);
+        } catch (err) {
+          if (err.status === 401) {
+            saveAuth(null);
+            state.me = null;
+            state.isAdmin = false;
+            state.selectedClient = null;
+            renderHeader();
+            setSyncStatus('error', 'פג תוקף ההתחברות — התחברי שוב');
+            return;
+          }
+        }
+
+        const results = await Promise.allSettled([
+          apiFetch('/registrations'),
+          apiFetch('/events/open'),
+          apiFetch('/cart')
+        ]);
+
+        if (results[0].status === 'fulfilled') {
+          state.registrations = asArray(results[0].value, ['registrations', 'items', 'data']);
+        }
+        if (results[1].status === 'fulfilled') {
+          state.openEvents = asArray(results[1].value, ['events', 'items', 'data']);
+        }
+        if (results[2].status === 'fulfilled') {
+          state.cartItems = asArray(results[2].value, ['items', 'cart', 'data']);
+        }
+
+        // Probe admin capability silently (shows client switcher like Oday Adamti only for admins)
+        try {
+          const adminClientsData = await apiFetch('/admin/clients');
+          state.adminClients = asArray(adminClientsData, ['clients', 'items', 'data']);
+          state.isAdmin = true;
+          try {
+            const adminRegsData = await apiFetch('/admin/registrations');
+            state.adminRegistrations = asArray(adminRegsData, ['registrations', 'items', 'data']);
+          } catch (e) {
+            state.adminRegistrations = [];
+          }
+          renderAdminClientList();
+        } catch (e) {
+          state.isAdmin = false;
+        }
+
+        renderHeader();
+        renderRegistrations();
+        renderOpenEvents();
+        renderCatalog();
+      }
+
+      async function syncAll() {
+        setSyncStatus('loading', 'טוען נתונים חיים מהשרת...');
+        const publicOk = await loadPublicData();
+        if (state.auth && state.auth.idToken) {
+          if (isTokenExpired(state.auth.idToken) && state.auth.refreshToken) {
+            const refreshed = await cognitoRefreshToken(state.auth.refreshToken, state.auth.email);
+            if (refreshed) saveAuth(refreshed);
+          }
+          await loadProtectedData();
+        }
+        const now = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+        if (publicOk > 0) {
+          setSyncStatus('live', 'מחובר ל-SHIKMASTER • עודכן ' + now);
+        } else {
+          setSyncStatus('error', 'אין חיבור לשרת כרגע — בדקי אינטרנט / רענני');
+        }
+      }
+
+      function togglePopover(forceOpen) {
+        if (!profilePopover || !profileTriggerBtn) return;
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !profilePopover.classList.contains('is-open');
+        profilePopover.classList.toggle('is-open', shouldOpen);
+        profileTriggerBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      }
+
+      if (profileTriggerBtn) {
+        profileTriggerBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          togglePopover();
+        });
+      }
+
+      if (popoverCloseBtn) {
+        popoverCloseBtn.addEventListener('click', function () {
+          togglePopover(false);
+        });
+      }
+
+      if (openLoginFromTrainingBtn) {
+        openLoginFromTrainingBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          togglePopover(true);
+          if (loginEmail) loginEmail.focus();
+        });
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const email = (loginEmail.value || '').trim();
+          const password = loginPassword.value || '';
+          if (!email || !password) return;
+
+          loginError.classList.remove('is-visible');
+          loginSubmitBtn.disabled = true;
+          loginSubmitBtn.textContent = 'מתחבר...';
+
+          try {
+            const auth = await cognitoInitiateAuth(email, password);
+            saveAuth(auth);
+            loginPassword.value = '';
+            await syncAll();
+            showToast('התחברת בהצלחה ל-SHIKMASTER');
+          } catch (err) {
+            loginError.textContent = err.message || 'שגיאת התחברות. בדקי אימייל וסיסמה.';
+            loginError.classList.add('is-visible');
+          } finally {
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.textContent = 'התחברות לנתונים האישיים';
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          saveAuth(null);
+          state.me = null;
+          state.isAdmin = false;
+          state.selectedClient = null;
+          state.adminClients = [];
+          state.adminRegistrations = [];
+          state.registrations = [];
+          state.openEvents = [];
+          state.cartItems = [];
+          renderHeader();
+          renderCatalog();
+          showToast('התנתקת מהחשבון');
+          togglePopover(false);
+        });
+      }
+
+      if (accountRefreshBtn) {
+        accountRefreshBtn.addEventListener('click', function () {
+          syncAll();
+        });
+      }
+
+      if (syncRefreshBtn) {
+        syncRefreshBtn.addEventListener('click', function () {
+          syncAll();
+        });
+      }
+
+      if (adminClientSearch) {
+        adminClientSearch.addEventListener('input', function () {
+          renderAdminClientList();
+        });
+      }
+
+      if (adminResetMeBtn) {
+        adminResetMeBtn.addEventListener('click', function () {
+          state.selectedClient = null;
+          renderHeader();
+          renderRegistrations();
+          renderAdminClientList();
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (profilePopover && profilePopover.classList.contains('is-open')) {
+          if (!profilePopover.contains(e.target) && profileTriggerBtn && !profileTriggerBtn.contains(e.target)) {
+            togglePopover(false);
+          }
+        }
+      });
+
+      function setActiveTab(tabKey) {
+        const targetTab = tabs.find(function (t) { return t.dataset.tab === tabKey; }) || tabs[0];
+        if (!targetTab) return;
+        const resolvedKey = targetTab.dataset.tab;
+
+        tabs.forEach(function (btn) {
+          const isMatch = btn.dataset.tab === resolvedKey;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        panels.forEach(function (panel) {
+          const isMatch = panel.id === 'panel-' + resolvedKey;
+          panel.classList.toggle('is-active', isMatch);
+          panel.hidden = !isMatch;
+        });
+
+        try {
+          localStorage.setItem(STORAGE_TAB_KEY, resolvedKey);
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveTab(btn.dataset.tab);
+        });
+      });
+
+      // Init
+      state.auth = loadAuth();
+      let initialTab = 'training';
+      try {
+        const savedTab = localStorage.getItem(STORAGE_TAB_KEY);
+        if (savedTab && tabs.some(function (t) { return t.dataset.tab === savedTab; })) {
+          initialTab = savedTab;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+
+      renderHeader();
+      setActiveTab(initialTab);
+      syncAll();
+    })();
+  </script>
+</body>
+</html>
